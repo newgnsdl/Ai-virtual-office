@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>명훈 × 만두 스튜디오 — 1인 AI 가상오피스</title>
+  <meta name="description" content="명훈의 1인 AI 가상오피스 — 비서 만두와 AI 팀원들이 함께 일하는 스튜디오">
+  <meta name="theme-color" content="#8a6fe8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='6' width='34' height='31' rx='11' fill='%2369c7f2'/%3E%3Ccircle cx='14' cy='21' r='2.6' fill='%232a5b7a'/%3E%3Ccircle cx='26' cy='21' r='2.6' fill='%232a5b7a'/%3E%3Cpath d='M17 26q3 3.6 6 0' fill='none' stroke='%232a5b7a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="wrap">
+    <!-- 상단 헤더 -->
+    <header class="hero card">
+      <div class="hero-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="46" height="46">
+          <rect x="3" y="6" width="34" height="31" rx="11" fill="#ffffff" opacity=".92"/>
+          <path d="M11 7 q4 -6 9 -1.5 q5 -4.5 9 1.5" fill="none" stroke="#3aa6dd" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="14" cy="21" r="2.8" fill="#2a5b7a"/>
+          <circle cx="26" cy="21" r="2.8" fill="#2a5b7a"/>
+          <circle cx="10.5" cy="26.5" r="2.9" fill="#ff9db5" opacity=".65"/>
+          <circle cx="29.5" cy="26.5" r="2.9" fill="#ff9db5" opacity=".65"/>
+          <path d="M17 26 q3 3.8 6 0" fill="none" stroke="#2a5b7a" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">MYEONGHUN × MANDU STUDIO</p>
+        <h1>명훈 × 만두 스튜디오</h1>
+        <p class="hero-sub">명훈의 1인 AI 오피스 · 비서 만두와 AI 팀원들이 함께 일하고 있어요</p>
+        <div class="hero-pills">
+          <span class="pill pill-live"><i class="dot"></i>근무 중 <b>9명</b> · 대표 명훈 + 비서 만두</span>
+          <span class="pill pill-soft">🗓️ 오늘 <b id="today-label">—</b></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- AI 비서 / 팀 현황 요약 -->
+    <section class="summary card" aria-label="오피스 현황 요약">
+      <div class="summary-head">
+        <h2>AI 팀원 8명이 사무실에 있어요</h2>
+        <div class="summary-actions">
+          <span class="pill pill-soft">💙 비서 만두 상주</span>
+          <button type="button" class="pill pill-cta" id="go-chat-btn">＋ 협업 메모 남기기</button>
+        </div>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><strong id="stat-working">8/8</strong><span>일하는 중</span></div>
+        <div class="stat" role="listitem"><strong id="stat-todo">0</strong><span>오늘 남은 일</span></div>
+        <div class="stat" role="listitem"><strong id="stat-turn">0</strong><span>대표님 차례</span></div>
+        <div class="stat" role="listitem"><strong id="stat-memo">0</strong><span>협업 메모</span></div>
+      </div>
+      <div class="member-strip" id="member-strip" aria-label="팀원 근무 상태"></div>
+    </section>
+
+    <!-- 탭 -->
+    <nav class="tabs" role="tablist" aria-label="오피스 구역 이동">
+      <button class="tab" type="button" role="tab" id="tabbtn-floor" aria-controls="tab-floor" data-tab="floor">전체 평면도</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-chat" aria-controls="tab-chat" data-tab="chat">사내 채팅방</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-ceo" aria-controls="tab-ceo" data-tab="ceo">대표실</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-estate" aria-controls="tab-estate" data-tab="estate">부동산·청약팀</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-life" aria-controls="tab-life" data-tab="life">생활·재무팀</button>
+      <button class="tab" type="button" role="tab" id="tabbtn-travel" aria-controls="tab-travel" data-tab="travel">여행·건강팀</button>
+    </nav>
+
+    <!-- 전체 평면도 -->
+    <section class="tab-panel" id="tab-floor" role="tabpanel" aria-labelledby="tabbtn-floor">
+      <div class="card floor-card">
+        <div class="panel-head">
+          <div>
+            <h2>전체 평면도</h2>
+            <p class="muted">부서 구역을 클릭하면 그 팀의 상세 업무로 이동해요</p>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:#4fb3ea"></i>대표실</span>
+            <span><i style="background:#ef7fb1"></i>부동산·청약팀</span>
+            <span><i style="background:#f0b24a"></i>생활·재무팀</span>
+            <span><i style="background:#45b98a"></i>여행·건강팀</span>
+          </div>
+        </div>
+
+        <div class="floor-wrap">
+          <svg class="floor-svg" viewBox="0 0 1000 640" role="group" aria-label="명훈 × 만두 스튜디오 전체 평면도">
+            <defs>
+              <linearGradient id="manduGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9fe0fb"/>
+                <stop offset="1" stop-color="#57b8ec"/>
+              </linearGradient>
+              <linearGradient id="corridorGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#f6f0ff"/>
+                <stop offset="0.5" stop-color="#eff6ff"/>
+                <stop offset="1" stop-color="#fbf0ff"/>
+              </linearGradient>
+              <g id="mandu">
+                <rect x="3" y="6" width="34" height="31" rx="11" fill="url(#manduGrad)" stroke="#3aa6dd" stroke-width="2"/>
+                <path d="M11 7 q4 -6 9 -1.5 q5 -4.5 9 1.5" fill="none" stroke="#3aa6dd" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="14" cy="21" r="2.6" fill="#2a5b7a"/>
+                <circle cx="26" cy="21" r="2.6" fill="#2a5b7a"/>
+                <circle cx="10.5" cy="26.5" r="2.8" fill="#ff9db5" opacity=".55"/>
+                <circle cx="29.5" cy="26.5" r="2.8" fill="#ff9db5" opacity=".55"/>
+                <path d="M17 26 q3 3.6 6 0" fill="none" stroke="#2a5b7a" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g id="person-base">
+                <circle cx="0" cy="0" r="16" fill="#ffe0cd" stroke="#ffffff" stroke-width="3"/>
+                <circle cx="-5.6" cy="2" r="1.9" fill="#3d3150"/>
+                <circle cx="5.6" cy="2" r="1.9" fill="#3d3150"/>
+                <path d="M-4 8 q4 4 8 0" fill="none" stroke="#3d3150" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </defs>
+
+            <!-- 사무실 바닥 -->
+            <rect x="8" y="8" width="984" height="624" rx="34" fill="#fdfbff" stroke="#e9dcf7" stroke-width="3"/>
+
+            <!-- 복도 -->
+            <rect x="26" y="290" width="948" height="60" rx="20" fill="url(#corridorGrad)"/>
+            <rect x="470" y="26" width="60" height="590" rx="20" fill="url(#corridorGrad)"/>
+            <line x1="56" y1="320" x2="944" y2="320" stroke="#d9c9ef" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <line x1="500" y1="56" x2="500" y2="582" stroke="#d9c9ef" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <text x="40" y="327" class="corridor-emoji" aria-hidden="true">☕</text>
+            <text x="936" y="328" class="corridor-emoji" aria-hidden="true">🪴</text>
+            <rect x="478" y="592" width="44" height="30" rx="9" fill="#ece1fb" stroke="#d7c5f2" stroke-width="2"/>
+            <text x="500" y="611" class="door-label" text-anchor="middle">입구</text>
+
+            <!-- ===== 대표실 ===== -->
+            <g class="zone zone-ceo" data-tab="ceo" tabindex="0" role="button" aria-label="대표실 — 클릭하면 상세 업무로 이동">
+              <title>대표실 · 클릭하면 상세 업무로 이동</title>
+              <rect class="room-bg" x="30" y="30" width="420" height="244" rx="26" fill="#ebf7ff" stroke="#c3e5fa" stroke-width="2"/>
+              <ellipse cx="226" cy="196" rx="168" ry="52" fill="#d8f0ff" opacity=".5"/>
+              <g class="chip">
+                <rect x="46" y="44" width="168" height="30" rx="15" fill="#ffffff" opacity=".92"/>
+                <circle cx="64" cy="59" r="5" fill="#4fb3ea"/>
+                <text x="76" y="63.5"><tspan class="chip-title">대표실</tspan><tspan class="chip-sub" dx="4">· 업무 중</tspan></text>
+              </g>
+              <g transform="translate(132,146)"><g class="char d1">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#59496d"/>
+              </g></g>
+              <rect x="68" y="152" width="128" height="52" rx="13" fill="#ffffff" stroke="#cfe7f7" stroke-width="2"/>
+              <rect x="106" y="158" width="52" height="25" rx="5" fill="#d7f0fd" stroke="#8fd0f0" stroke-width="2"/>
+              <rect x="116" y="187" width="32" height="6" rx="3" fill="#e6def4"/>
+              <text x="132" y="221" class="desk-name" text-anchor="middle">명훈 대표</text>
+              <g class="char d2"><use href="#mandu" x="292" y="106" width="48" height="48"/></g>
+              <rect x="252" y="152" width="128" height="52" rx="13" fill="#ffffff" stroke="#cfe7f7" stroke-width="2"/>
+              <rect x="290" y="158" width="52" height="25" rx="5" fill="#d7f0fd" stroke="#8fd0f0" stroke-width="2"/>
+              <rect x="300" y="187" width="32" height="6" rx="3" fill="#e6def4"/>
+              <text x="316" y="221" class="desk-name" text-anchor="middle">만두 (비서)</text>
+              <g class="bubble-svg">
+                <path d="M344 121 L331 127 L345 131 Z" fill="#ffffff" stroke="#bfe3f8" stroke-width="1.6"/>
+                <rect x="342" y="104" width="98" height="30" rx="14" fill="#ffffff" stroke="#bfe3f8" stroke-width="1.6"/>
+                <text x="391" y="123" class="bubble-text" text-anchor="middle">브리핑 완료!</text>
+              </g>
+              <g class="plant">
+                <rect x="405" y="238" width="22" height="18" rx="5" fill="#f3d7b5"/>
+                <circle cx="407" cy="232" r="8" fill="#a4e0b8"/>
+                <circle cx="425" cy="232" r="8" fill="#7fcca0"/>
+                <circle cx="416" cy="228" r="10" fill="#8fd6a8"/>
+              </g>
+              <g class="go-tag"><rect x="382" y="46" width="52" height="24" rx="12" fill="#4fb3ea"/><text x="408" y="62" class="go-text" text-anchor="middle">열기 →</text></g>
+            </g>
+
+            <!-- ===== 부동산·청약팀 ===== -->
+            <g class="zone zone-estate" data-tab="estate" tabindex="0" role="button" aria-label="부동산·청약팀 — 클릭하면 상세 업무로 이동">
+              <title>부동산·청약팀 · 클릭하면 상세 업무로 이동</title>
+              <rect class="room-bg" x="550" y="30" width="420" height="244" rx="26" fill="#fff0f7" stroke="#f8cee2" stroke-width="2"/>
+              <ellipse cx="760" cy="196" rx="176" ry="52" fill="#ffdcec" opacity=".55"/>
+              <g class="chip">
+                <rect x="566" y="44" width="222" height="30" rx="15" fill="#ffffff" opacity=".92"/>
+                <circle cx="584" cy="59" r="5" fill="#ef7fb1"/>
+                <text x="596" y="63.5"><tspan class="chip-title">부동산·청약팀</tspan><tspan class="chip-sub" dx="4">· 모니터링 중</tspan></text>
+              </g>
+              <g transform="translate(652,146)"><g class="char d3">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#e877ab"/>
+                <circle cx="11" cy="-15" r="6.5" fill="#f08fbd"/>
+              </g></g>
+              <rect x="588" y="152" width="128" height="52" rx="13" fill="#ffffff" stroke="#f3d3e2" stroke-width="2"/>
+              <rect x="626" y="158" width="52" height="25" rx="5" fill="#ffe4f1" stroke="#f0a8c8" stroke-width="2"/>
+              <rect x="636" y="187" width="32" height="6" rx="3" fill="#f0dce8"/>
+              <text x="652" y="221" class="desk-name" text-anchor="middle">집순이</text>
+              <g transform="translate(820,146)"><g class="char d4">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#9a6fd8"/>
+                <circle cx="-11" cy="-15" r="6" fill="#b07fe8"/>
+              </g></g>
+              <rect x="756" y="152" width="128" height="52" rx="13" fill="#ffffff" stroke="#f3d3e2" stroke-width="2"/>
+              <rect x="794" y="158" width="52" height="25" rx="5" fill="#ffe4f1" stroke="#f0a8c8" stroke-width="2"/>
+              <rect x="804" y="187" width="32" height="6" rx="3" fill="#f0dce8"/>
+              <text x="820" y="221" class="desk-name" text-anchor="middle">청약이</text>
+              <g class="pinboard">
+                <rect x="906" y="98" width="46" height="58" rx="8" fill="#ffffff" stroke="#f1c2d9" stroke-width="2"/>
+                <rect x="914" y="108" width="22" height="5" rx="2.5" fill="#f7cfe3"/>
+                <rect x="914" y="119" width="30" height="5" rx="2.5" fill="#f9dceb"/>
+                <rect x="914" y="130" width="26" height="5" rx="2.5" fill="#f7cfe3"/>
+                <rect x="914" y="141" width="18" height="5" rx="2.5" fill="#f9dceb"/>
+              </g>
+              <g class="plant">
+                <rect x="929" y="238" width="22" height="18" rx="5" fill="#f3d7b5"/>
+                <circle cx="931" cy="232" r="8" fill="#a4e0b8"/>
+                <circle cx="949" cy="232" r="8" fill="#7fcca0"/>
+                <circle cx="940" cy="228" r="10" fill="#8fd6a8"/>
+              </g>
+              <g class="go-tag"><rect x="902" y="46" width="52" height="24" rx="12" fill="#ef7fb1"/><text x="928" y="62" class="go-text" text-anchor="middle">열기 →</text></g>
+            </g>
+
+            <!-- ===== 생활·재무팀 ===== -->
+            <g class="zone zone-life" data-tab="life" tabindex="0" role="button" aria-label="생활·재무팀 — 클릭하면 상세 업무로 이동">
+              <title>생활·재무팀 · 클릭하면 상세 업무로 이동</title>
+              <rect class="room-bg" x="30" y="364" width="420" height="242" rx="26" fill="#fff8e8" stroke="#f6dfae" stroke-width="2"/>
+              <ellipse cx="228" cy="524" rx="182" ry="50" fill="#ffeec8" opacity=".6"/>
+              <g class="chip">
+                <rect x="46" y="378" width="182" height="30" rx="15" fill="#ffffff" opacity=".92"/>
+                <circle cx="64" cy="393" r="5" fill="#f0b24a"/>
+                <text x="76" y="397.5"><tspan class="chip-title">생활·재무팀</tspan><tspan class="chip-sub" dx="4">· 점검 중</tspan></text>
+              </g>
+              <g transform="translate(106,476)"><g class="char d1">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#e2a13a"/>
+              </g></g>
+              <rect x="50" y="482" width="112" height="52" rx="13" fill="#ffffff" stroke="#f2e0b8" stroke-width="2"/>
+              <rect x="82" y="488" width="48" height="24" rx="5" fill="#fff1cf" stroke="#ecc97a" stroke-width="2"/>
+              <rect x="90" y="516" width="32" height="6" rx="3" fill="#efe3cb"/>
+              <text x="106" y="551" class="desk-name" text-anchor="middle">짠순이</text>
+              <g transform="translate(224,476)"><g class="char d5">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#d9764c"/>
+              </g></g>
+              <rect x="168" y="482" width="112" height="52" rx="13" fill="#ffffff" stroke="#f2e0b8" stroke-width="2"/>
+              <rect x="200" y="488" width="48" height="24" rx="5" fill="#fff1cf" stroke="#ecc97a" stroke-width="2"/>
+              <rect x="208" y="516" width="32" height="6" rx="3" fill="#efe3cb"/>
+              <text x="224" y="551" class="desk-name" text-anchor="middle">세리</text>
+              <g transform="translate(342,476)"><g class="char d6">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#6ea6ba"/>
+              </g></g>
+              <rect x="286" y="482" width="112" height="52" rx="13" fill="#ffffff" stroke="#f2e0b8" stroke-width="2"/>
+              <rect x="318" y="488" width="48" height="24" rx="5" fill="#fff1cf" stroke="#ecc97a" stroke-width="2"/>
+              <rect x="326" y="516" width="32" height="6" rx="3" fill="#efe3cb"/>
+              <text x="342" y="551" class="desk-name" text-anchor="middle">요금이</text>
+              <g class="plant">
+                <rect x="412" y="576" width="22" height="18" rx="5" fill="#f3d7b5"/>
+                <circle cx="414" cy="570" r="8" fill="#a4e0b8"/>
+                <circle cx="432" cy="570" r="8" fill="#7fcca0"/>
+                <circle cx="423" cy="566" r="10" fill="#8fd6a8"/>
+              </g>
+              <g class="go-tag"><rect x="382" y="380" width="52" height="24" rx="12" fill="#f0b24a"/><text x="408" y="396" class="go-text" text-anchor="middle">열기 →</text></g>
+            </g>
+
+            <!-- ===== 여행·건강팀 ===== -->
+            <g class="zone zone-travel" data-tab="travel" tabindex="0" role="button" aria-label="여행·건강팀 — 클릭하면 상세 업무로 이동">
+              <title>여행·건강팀 · 클릭하면 상세 업무로 이동</title>
+              <rect class="room-bg" x="550" y="364" width="420" height="242" rx="26" fill="#ecfaf3" stroke="#bfe9d5" stroke-width="2"/>
+              <ellipse cx="760" cy="524" rx="178" ry="50" fill="#d6f4e4" opacity=".6"/>
+              <g class="chip">
+                <rect x="566" y="378" width="176" height="30" rx="15" fill="#ffffff" opacity=".92"/>
+                <circle cx="584" cy="393" r="5" fill="#45b98a"/>
+                <text x="596" y="397.5"><tspan class="chip-title">여행·건강팀</tspan><tspan class="chip-sub" dx="4">· 준비 중</tspan></text>
+              </g>
+              <path d="M744 436 Q 840 410 930 432" fill="none" stroke="#9fdcc0" stroke-width="2.4" stroke-dasharray="3 8" stroke-linecap="round"/>
+              <text x="934" y="438" class="plane-emoji" aria-hidden="true">✈️</text>
+              <g transform="translate(666,476)"><g class="char d2">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#3aa37b"/>
+              </g></g>
+              <rect x="600" y="482" width="132" height="52" rx="13" fill="#ffffff" stroke="#cdecdd" stroke-width="2"/>
+              <rect x="640" y="488" width="52" height="24" rx="5" fill="#dcf6ea" stroke="#8fdcc0" stroke-width="2"/>
+              <rect x="650" y="516" width="32" height="6" rx="3" fill="#d9ebe2"/>
+              <text x="666" y="551" class="desk-name" text-anchor="middle">길잡이</text>
+              <g transform="translate(846,476)"><g class="char d3">
+                <use href="#person-base"/>
+                <path d="M-16 -3 A16 16 0 0 1 16 -3 Z" fill="#f08a64"/>
+              </g></g>
+              <rect x="780" y="482" width="132" height="52" rx="13" fill="#ffffff" stroke="#cdecdd" stroke-width="2"/>
+              <rect x="820" y="488" width="52" height="24" rx="5" fill="#dcf6ea" stroke="#8fdcc0" stroke-width="2"/>
+              <rect x="830" y="516" width="32" height="6" rx="3" fill="#d9ebe2"/>
+              <text x="846" y="551" class="desk-name" text-anchor="middle">튼튼이</text>
+              <g class="plant">
+                <rect x="929" y="576" width="22" height="18" rx="5" fill="#f3d7b5"/>
+                <circle cx="931" cy="570" r="8" fill="#a4e0b8"/>
+                <circle cx="949" cy="570" r="8" fill="#7fcca0"/>
+                <circle cx="940" cy="566" r="10" fill="#8fd6a8"/>
+              </g>
+              <g class="go-tag"><rect x="902" y="380" width="52" height="24" rx="12" fill="#45b98a"/><text x="928" y="396" class="go-text" text-anchor="middle">열기 →</text></g>
+            </g>
+
+            <!-- 복도를 산책하는 만두 -->
+            <g class="walker" aria-hidden="true">
+              <animateMotion dur="24s" repeatCount="indefinite" path="M 80 320 L 920 320" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"/>
+              <ellipse cx="0" cy="16" rx="11" ry="3.5" fill="#cbb9e6" opacity=".45"/>
+              <use href="#mandu" x="-15" y="-16" width="30" height="30"/>
+            </g>
+          </svg>
+        </div>
+        <p class="floor-hint">💡 구역을 클릭하거나 키보드로 선택하면 해당 부서 탭으로 이동해요.</p>
+      </div>
+    </section>
+
+    <!-- 사내 채팅방 -->
+    <section class="tab-panel" id="tab-chat" role="tabpanel" aria-labelledby="tabbtn-chat">
+      <div class="card chat-card">
+        <div class="chat-head">
+          <div class="chat-hash" aria-hidden="true">#</div>
+          <div>
+            <h2>명훈 × 만두 스튜디오</h2>
+            <p class="muted">부서원 9명 · 대표 명훈 · 비서 만두</p>
+          </div>
+        </div>
+        <div class="chat-date"><span id="chat-date-label">오늘</span></div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+
+        <div class="chat-quick" id="chat-quick" aria-label="빠른 메시지"></div>
+        <div class="chat-senders" id="chat-senders" role="radiogroup" aria-label="보내는 사람 선택"></div>
+
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <label class="sr-only" for="chat-input">협업 메모</label>
+          <textarea id="chat-input" rows="1" maxlength="300" placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요"></textarea>
+          <button type="submit" class="send-btn">올리기</button>
+        </form>
+        <p class="chat-note">협업 메모는 이 브라우저(로컬 저장소)에만 저장되고, 새로고침해도 그대로 남아 있어요.</p>
+      </div>
+    </section>
+
+    <!-- 부서별 탭 (app.js가 내용을 채움) -->
+    <div id="dept-root"></div>
+  </main>
+
+  <footer class="footer">
+    <p>명훈 × 만두 스튜디오 · 1인 AI 가상오피스</p>
+    <p class="muted">민감한 개인정보 없이 누구나 편하게 볼 수 있는 페이지예요.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
